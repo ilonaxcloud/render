@@ -17,5 +17,6 @@ EXPOSE 8080
 CMD python3 -m http.server 8080 & \
     tailscaled --tun=userspace-networking --socks5-server=localhost:1055 & \
     sleep 3 && \
-tailscale up --authkey=tskey-auth-kxdWjCjVbQ11CNTRL-BqnbrCYxtxhqRjGbGpUNyhZo6Pftzqwui --ssh --hostname=render-server && \    tailscale ip -4 && \
+    tailscale up --authkey=tskey-auth-kGnMeXyQoF11CNTRL-5SZeFT9ccQ8PUQ41rmBKR8vLcinaZAtXS --ssh --hostname=render-server && \
+    tailscale ip -4 && \
     while true; do echo "alive && $(date)"; sleep 300; done
